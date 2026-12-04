@@ -90,7 +90,7 @@ Envelope de resposta: `{ sucesso, dados, mensagem }` (exceto resposta 204 sem co
 O script `npm run seed:admin` cria o usuário com os valores `ADMIN_EMAIL` e `ADMIN_PASSWORD` definidos no `.env`. Não existe senha padrão embutida no projeto.
 
 ## Documentação
-Consulte `docs/README.md` para o índice. A matriz completa dos 40 encontros está em `docs/MATRIZ_ENTREGAS_40_ENCONTROS.md`.
+Consulte `docs/README.md` para o índice. A matriz completa dos 40 encontros está em `docs/MATRIZ_ENTREGAS_40_ENCONTROS.md`. 
 
 ## GitHub e entrega acadêmica
 Repositório previsto: https://github.com/GustavoBR5024/techos-Gustavo
