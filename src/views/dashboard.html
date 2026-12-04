@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard | TechOS</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="dashboard.html">TechOS</a><nav aria-label="Navegação principal"><a href="dashboard.html">Dashboard</a><a href="nova-os.html">Nova OS</a><a href="cadastros.html">Cadastros</a><button id="logout" class="btn-secondary">Sair</button></nav></header>
+<main class="container"><section class="page-heading"><div><p class="eyebrow">PAINEL DE CONTROLE</p><h1>Ordens de Serviço</h1><p>Acompanhe os atendimentos da TechServices.</p></div><a class="button-link" href="nova-os.html">+ Nova OS</a></section>
+<section class="dashboard-grid" aria-label="Indicadores"><article class="metric"><span>Total de OS</span><strong id="total-os">—</strong></article><article class="metric"><span>Abertas</span><strong id="abertas">—</strong></article><article class="metric"><span>Em andamento</span><strong id="andamento">—</strong></article><article class="metric"><span>Concluídas</span><strong id="concluidas">—</strong></article></section>
+<section class="panel"><div class="panel-heading"><h2>Lista de atendimentos</h2><label class="search-label" for="filtro">Filtrar por status</label><select id="filtro"><option value="">Todos</option><option>ABERTA</option><option>EM_ANDAMENTO</option><option>CONCLUIDA</option></select></div><div class="table-wrap"><table><thead><tr><th>Protocolo</th><th>Cliente</th><th>Equipamento</th><th>Status</th><th>Descrição</th><th>Ações</th></tr></thead><tbody id="lista-os"><tr><td colspan="6">Carregando...</td></tr></tbody></table></div><p id="mensagem" class="feedback" role="status" aria-live="polite"></p></section></main>
+<script type="module" src="js/dashboard.js"></script>
+</body></html>

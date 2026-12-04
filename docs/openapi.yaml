@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: TechOS API
+  version: 1.0.0
+  description: API de autenticação e gestão de Ordens de Serviço.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/health:
+    get:
+      summary: Verifica disponibilidade da API
+      responses:
+        '200':
+          description: API operacional
+  /api/login:
+    post:
+      summary: Autentica usuário e retorna JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, senha]
+              properties:
+                email: { type: string, format: email }
+                senha: { type: string, minLength: 1 }
+      responses:
+        '200': { description: Login realizado e token retornado }
+        '400': { description: Campos obrigatórios ausentes }
+        '401': { description: Credenciais inválidas }
+  /api/clientes:
+    get:
+      summary: Lista clientes
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Clientes listados }
+    post:
+      summary: Cadastra cliente
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nome, telefone]
+              properties:
+                nome: { type: string }
+                telefone: { type: string }
+      responses:
+        '201': { description: Cliente criado }
+        '400': { description: Dados inválidos }
+  /api/equipamentos:
+    get:
+      summary: Lista equipamentos
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Equipamentos listados }
+    post:
+      summary: Cadastra equipamento vinculado a cliente
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [clienteId, modelo]
+              properties:
+                clienteId: { type: integer }
+                modelo: { type: string }
+                numeroSerie: { type: string }
+      responses:
+        '201': { description: Equipamento criado }
+        '400': { description: Dados inválidos }
+  /api/os:
+    get:
+      summary: Lista Ordens de Serviço
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: Lista retornada com sucesso }
+        '401': { description: Token ausente ou inválido }
+    post:
+      summary: Cria Ordem de Serviço
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [clienteId, equipamentoId, descricaoDefeito]
+              properties:
+                clienteId: { type: integer, minimum: 1 }
+                equipamentoId: { type: integer, minimum: 1 }
+                descricaoDefeito: { type: string }
+                valorServico: { type: number, minimum: 0 }
+      responses:
+        '201': { description: OS criada }
+        '400': { description: Dados inválidos }
+        '401': { description: Token ausente ou inválido }
+  /api/os/{id}:
+      put:
+        summary: Atualiza status e valor de uma OS
+        security: [{ bearerAuth: [] }]
+        parameters:
+          - in: path
+            name: id
+            required: true
+            schema: { type: integer }
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, enum: [ABERTA, EM_ANDAMENTO, CONCLUIDA] }
+                  valorServico: { type: number, minimum: 0 }
+        responses:
+          '200': { description: OS atualizada }
+          '400': { description: Status inválido }
+          '401': { description: Token ausente ou inválido }
+          '404': { description: OS não encontrada }
+      delete:
+        summary: Remove uma OS
+        security: [{ bearerAuth: [] }]
+        parameters:
+          - in: path
+            name: id
+            required: true
+            schema: { type: integer }
+        responses:
+          '204': { description: OS removida }
+          '401': { description: Token ausente ou inválido }
+          '404': { description: OS não encontrada }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

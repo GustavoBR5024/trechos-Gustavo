@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Cadastros | TechOS</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="dashboard.html">TechOS</a><nav aria-label="Navegação principal"><a href="dashboard.html">Dashboard</a><a href="nova-os.html">Nova OS</a><a href="cadastros.html" aria-current="page">Cadastros</a><button id="logout" class="btn-secondary">Sair</button></nav></header>
+<main class="container"><section class="page-heading"><div><p class="eyebrow">BASE DE DADOS</p><h1>Clientes e equipamentos</h1><p>Cadastre os registros que serão vinculados às Ordens de Serviço.</p></div></section>
+<div class="dashboard-grid">
+<section class="panel"><h2>Novo cliente</h2><form id="form-cliente"><label for="nome-cliente">Nome</label><input id="nome-cliente" required maxlength="120"><label for="telefone-cliente">Telefone</label><input id="telefone-cliente" type="tel" required placeholder="(81) 99999-9999"><button type="submit">Salvar cliente</button></form></section>
+<section class="panel"><h2>Novo equipamento</h2><form id="form-equipamento"><label for="cliente-equipamento">ID do cliente</label><input id="cliente-equipamento" type="number" min="1" required><label for="modelo-equipamento">Modelo</label><input id="modelo-equipamento" required maxlength="100"><label for="serie-equipamento">Número de série</label><input id="serie-equipamento" maxlength="80"><button type="submit">Salvar equipamento</button></form></section>
+</div><section class="panel"><h2>Registros</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Tipo</th><th>Nome / Modelo</th><th>Telefone / Cliente</th></tr></thead><tbody id="lista-cadastros"><tr><td colspan="4">Carregando...</td></tr></tbody></table></div><p id="mensagem" class="feedback" role="status" aria-live="polite"></p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/imask"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script type="module" src="js/cadastros.js"></script>
+</body></html>

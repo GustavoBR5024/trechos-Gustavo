@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Nova OS | TechOS</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="dashboard.html">TechOS</a><nav aria-label="Navegação principal"><a href="dashboard.html">Dashboard</a><a href="nova-os.html" aria-current="page">Nova OS</a><button id="logout" class="btn-secondary">Sair</button></nav></header>
+<main class="container narrow"><section class="page-heading"><div><p class="eyebrow">ATENDIMENTO</p><h1>Abrir Ordem de Serviço</h1><p>Preencha os dados do cliente e equipamento.</p></div></section>
+<section class="panel"><form id="form-os" class="form-grid">
+<div><label for="clienteId">ID do cliente</label><input id="clienteId" type="number" min="1" required></div>
+<div><label for="equipamentoId">ID do equipamento</label><input id="equipamentoId" type="number" min="1" required></div>
+<div class="full"><label for="descricaoDefeito">Descrição do defeito</label><textarea id="descricaoDefeito" rows="4" maxlength="1000" required></textarea></div>
+<div class="full"><label for="valorServico">Valor estimado (R$)</label><input id="valorServico" type="number" min="0" step="0.01" value="0"></div>
+<div class="full form-actions"><a href="dashboard.html" class="btn-secondary">Cancelar</a><button type="submit">Salvar OS</button></div>
+<p id="mensagem" class="feedback full" role="status" aria-live="polite"></p>
+</form></section></main><script type="module" src="js/nova-os.js"></script>
+</body></html>
